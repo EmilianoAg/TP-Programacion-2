@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+    <title>Document</title>
+</head>
+<body>
+    <div style="display: flex; padding-top: 20px; flex-direction: column; align-items: center;">
+        <div class="mb-3" style="width: 40%;">
+            <legend>Generar usuario</legend>
+            <form action="{{ url_for('crear_usuario') }}" method="POST">
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre</label>
+                    <input name="nombre" class="form-control" type="text" placeholder="Nombre" aria-label="Nombre">
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input name="email" class="form-control" type="email" placeholder="Email" aria-label="Email">
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Contraseña</label>
+                    <input name="password" class="form-control" type="password" placeholder="Contraseña" aria-label="Contraseña">
+                </div>
+                <div class="mb-3">
+                    <label for="rol">Rol:</label>
+                    <select name="rol" required>
+                        <option value="admin">Admin</option>
+                        <option value="user">Usuario</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Crear</button>
+            </form>
+        </div>
+        <div>
+            <legend>Lista de usuarios</legend>
+            <table class="table table-bordered">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Rol</th>
+                </tr>
+                {% for u in usuarios %}
+                <tr>
+                    <td>{{ u.id_usuario }}</td>
+                    <td>{{ u.nombre }}</td>
+                    <td>{{ u.email }}</td>
+                    <td>{{ u.rol }}</td>
+                </tr>
+            {% endfor %}
+            </table>  
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+</body>
+</html>

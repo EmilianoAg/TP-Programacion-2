@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+  <title>Detalle Factura</title>
+</head>
+<body class="p-4">
+  <h1>Detalle de Factura #{{ factura.id_factura }}</h1>
+  <p><b>Cliente:</b> {{ factura.cliente.nombre }}</p>
+  <p><b>Fecha:</b> {{ factura.fecha }}</p>
+  <p><b>Total:</b> ${{ "%.2f"|format(factura.total) }}</p>
+
+  <h3>Productos</h3>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>ID Producto</th>
+        <th>Cantidad</th>
+        <th>Precio unitario</th>
+        <th>Subtotal</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for d in detalles %}
+      <tr>
+        <td>{{ d.id_producto }}</td>
+        <td>{{ d.cantidad }}</td>
+        <td>${{ "%.2f"|format(d.precio_unitario) }}</td>
+        <td>${{ "%.2f"|format(d.subtotal) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <a href="{{ url_for('main') }}" class="btn btn-secondary">Volver</a>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+    <title>Document</title>
+</head>
+<body>
+    <div style="width: 40%;">
+        <legend>Editar cliente</legend>
+        <form action="{{ url_for('editar_cliente', id=cliente.id_cliente) }}" method="POST">
+        <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input name="nombre" class="form-control" type="text" value="{{ cliente.nombre }}">
+        </div>
+        <div class="mb-3">
+            <label for="direccion" class="form-label">Dirección</label>
+            <input name="direccion" class="form-control" type="text" value="{{ cliente.direccion }}">
+        </div>
+        <div class="mb-3">
+            <label for="telefono" class="form-label">Teléfono</label>
+            <input name="telefono" class="form-control" type="text" value="{{ cliente.telefono }}">
+        </div>
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input name="email" class="form-control" type="email" value="{{ cliente.email }}">
+        </div>
+        <button type="submit" class="btn btn-success">Guardar cambios</button>
+        <a href="{{ url_for('admin_clientes') }}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+</body>
+</html>

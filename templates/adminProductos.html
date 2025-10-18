@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <div class="mb-3" style="width: 40%;">
+            <legend>Agregar producto</legend>
+            <form action="{{ url_for('crear_producto') }}" method="POST">
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Descripción</label>
+                    <input name="nombre" class="form-control" type="text" placeholder="Descripción" aria-label="Descripción">
+                </div>
+                <div class="mb-3">
+                    <label for="precio" class="form-label">Precio (pesos) </label>
+                    <input name="precio" class="form-control" type="number" placeholder="Precio" aria-label="Precio">
+                </div>
+                <div class="mb-3">
+                    <label for="stock" class="form-label">Stock</label>
+                    <input name="stock" class="form-control" type="number" placeholder="Stock" aria-label="Stock">
+                </div>
+                <button type="submit" class="btn btn-primary">Agregar</button>
+            </form>
+        </div>
+        <div>
+            <legend>Lista de productos</legend>
+            <table class="table table-bordered">
+                <tr>
+                    <th>ID</th>
+                    <th>Descripción</th>
+                    <th>Precio (pesos)</th>
+                    <th>Stock</th>
+                    <th></th>
+                </tr>
+                {% for p in productos %}
+                <tr>
+                    <td>{{ p.id_producto }}</td>
+                    <td>{{ p.descripcion }}</td>
+                    <td>{{ p.precio }}</td>
+                    <td>{{ p.stock }}</td>
+                    <td>
+                        <a href="{{ url_for('editar_producto', id=p.id_producto) }}" class="btn btn-warning btn-sm">Editar</a>
+                        <form action="{{ url_for('eliminar_producto', id=p.id_producto) }}" method="POST" style="display:inline;">
+                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('¿Seguro que deseas eliminar este producto?')">
+                                Eliminar
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </table>  
+        </div>
+    </div>
+    
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+</body>
+</html>

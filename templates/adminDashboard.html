@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="mb-3" style="display: flex; flex-direction: column; align-items: center; padding-top: 20px;">
+        <a href="{{ url_for('admin') }}" class="btn btn-primary">Gestionar Usuarios</a>
+    </div>
+    <div class="mb-3" style="display: flex; flex-direction: column; align-items: center; padding-top: 20px;">
+        <a href="{{ url_for('admin_productos') }}" class="btn btn-success">Gestionar Productos</a>
+    </div>
+    <div class="mb-3" style="display: flex; flex-direction: column; align-items: center; padding-top: 20px;">
+        <a href="{{ url_for('admin_clientes') }}" class="btn btn-info">Gestionar Clientes</a>
+    </div>
+    <div class="mb-3" style="display: flex; flex-direction: column; align-items: center; padding-top: 20px;">
+        <a href="{{ url_for('facturas') }}" class="btn btn-secondary">Facturas</a>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+</body>
+</html>

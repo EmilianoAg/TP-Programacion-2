@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+  <title>Dashboard</title>
+</head>
+<body class="p-4">
+
+    <h1>Dashboard</h1>
+
+    <div class="card" style="width: 60%; margin-top: 20px;">
+        <div class="card-header">
+        <h3 class="card-title">Crear Factura</h3>
+        </div>
+        <div class="card-body">
+        <form action="{{ url_for('crear_factura') }}" method="POST">
+            
+            <div class="mb-3">
+            <label for="cliente" class="form-label">Cliente</label>
+            <select name="cliente" class="form-control" required>
+                <option value="">Seleccione un cliente</option>
+                {% for c in clientes %}
+                <option value="{{ c.id_cliente }}">{{ c.nombre }} - {{ c.email }}</option>
+                {% endfor %}
+            </select>
+            </div>
+
+            <div class="mb-3">
+            <label for="producto" class="form-label">Producto</label>
+            <select name="producto" class="form-control" required>
+                <option value="">Seleccione un producto</option>
+                {% for p in productos %}
+                <option value="{{ p.id_producto }}">{{ p.descripcion }} (Stock: {{ p.stock }})</option>
+                {% endfor %}
+            </select>
+            </div>
+
+            <div class="mb-3">
+            <label for="cantidad" class="form-label">Cantidad</label>
+            <input type="number" name="cantidad" class="form-control" min="1" required>
+            </div>
+
+            <button type="submit" class="btn btn-success">Generar Factura</button>
+        </form>
+        </div>
+    </div>
+
+    <div class="card mt-4" style="width: 60%;">
+        <div class="card-header">
+            <h3 class="card-title">Buscar facturas por cliente</h3>
+        </div>
+        <div class="card-body">
+            <form method="get" action="{{ url_for('main') }}">
+            <div class="input-group">
+                <select name="cliente_id" class="form-control">
+                <option value="">Seleccione un cliente</option>
+                {% for c in clientes %}
+                    <option value="{{ c.id_cliente }}"
+                    {% if cliente_id and cliente_id|int == c.id_cliente %}selected{% endif %}>
+                    {{ c.nombre }} (ID: {{ c.id_cliente }})
+                    </option>
+                {% endfor %}
+                </select>
+                <button class="btn btn-primary" type="submit">Buscar</button>
+            </div>
+            </form>
+        </div>
+        <table class="table table-bordered m-3">
+             <tr>
+            {% for f in facturas %}
+            <tr>
+            <td>{{ f.id_factura }}</td>
+            <td>{{ f.cliente.nombre }}</td>
+            <td>{{ f.fecha }}</td>
+            <td>${{ "%.2f"|format(f.total) }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+</body>
+</html>
